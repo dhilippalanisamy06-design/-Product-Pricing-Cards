@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elevate | Create Account</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .register-page {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 16px;
+            background: #f4f6fc;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 450px;
+            background: white;
+            padding: 38px;
+            border-radius: 18px;
+            box-shadow: 0 12px 40px rgba(20, 35, 80, 0.10);
+        }
+
+        .register-card h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #17213c;
+        }
+
+        .register-card p {
+            color: #7b8498;
+            margin-bottom: 25px;
+        }
+
+        .selected-plan {
+            background: #eef2ff;
+            color: #315bdc;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .register-card label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+            color: #26324b;
+        }
+
+        .register-card input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #dce1ed;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .register-card input:focus {
+            border-color: #4169e1;
+        }
+
+        .register-btn {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(120deg, #3977ed, #6656d9);
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .register-btn:hover {
+            opacity: 0.9;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #4169e1;
+            text-decoration: none;
+        }
+
+        #successMessage {
+            color: #16834a;
+            text-align: center;
+            margin-top: 18px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 480px) {
+            .register-card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-page">
+    <div class="register-card">
+
+        <h1>Create your account</h1>
+        <p>Join Elevate and start growing today.</p>
+
+        <div class="selected-plan" id="selectedPlan">
+            Selected Plan: Loading...
+        </div>
+
+        <form id="registerForm">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   placeholder="Create a password"
+                   minlength="6" required>
+
+            <button type="submit" class="register-btn">
+                Create Account →
+            </button>
+
+        </form>
+
+        <div id="successMessage"></div>
+
+        <a href="index.html#pricing" class="back-link">
+            ← Back to Pricing
+        </a>
+
+    </div>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const plan = params.get("plan") || "Starter";
+    const price = params.get("price") || "499";
+
+    document.getElementById("selectedPlan").textContent =
+        `Selected Plan: ${plan} – ₹${price}/month`;
+
+    document.getElementById("registerForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+
+        document.getElementById("successMessage").textContent =
+            `Welcome to Elevate, ${name}! Registration demo successful.`;
+
+        this.reset();
+    });
+</script>
+
+</body>
+</html>
